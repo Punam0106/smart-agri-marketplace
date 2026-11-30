@@ -35,7 +35,7 @@
         <div class="stat-num">{{ pending_orders_count }}</div>
     </div>
     <div class="stat-box" style="{% if low_stock_count > 0 %}border-left-color:#c62828;{% endif %}">
-        <div class="meta">Low Stock Alerts (&le; 50)</div>
+        <div class="meta">Low Stock Alerts (less than or equal to 50)</div>
         <div class="stat-num" style="{% if low_stock_count > 0 %}color:#c62828;{% endif %}">{{ low_stock_count }}</div>
     </div>
 </div>
@@ -206,17 +206,10 @@
         <h3>Farmer Login</h3>
         <form method="post">
             {% csrf_token %}
-            <p><label>Phone Number:<br><input type="text" name="phone" required placeholder="e.g. 9822001101" style="width:100%;"></label></p>
-            <p><label>Password / PIN:<br><input type="password" name="password" required placeholder="e.g. 1234" style="width:100%;"></label></p>
+            <p><label>Phone Number:<br><input type="text" name="phone" required placeholder="Enter registered phone number" style="width:100%;"></label></p>
+            <p><label>Password / PIN:<br><input type="password" name="password" required placeholder="Enter your password / PIN" style="width:100%;"></label></p>
             <button type="submit" class="btn">Login as Farmer</button>
         </form>
-        <p class="meta" style="margin-top:12px;">
-            Demo PIN/Password: <code>1234</code><br>
-            Registered Farmers:
-            {% for f in farmers_list %}
-                {{ f.full_name }} (<code>{{ f.phone }}</code>){% if not forloop.last %}, {% endif %}
-            {% endfor %}
-        </p>
     </div>
 
     <div class="card">
@@ -227,7 +220,7 @@
             <p><label>Full Name:<br><input type="text" name="full_name" required placeholder="e.g. Suresh Jadhav" style="width:100%;"></label></p>
             <p><label>Phone Number:<br><input type="text" name="phone" required placeholder="e.g. 9822001199" style="width:100%;"></label></p>
             <p><label>Village / Taluka / District:<br><input type="text" name="location" placeholder="e.g. Sangola, Solapur" style="width:100%;"></label></p>
-            <p><label>Create Password / PIN:<br><input type="password" name="password" placeholder="Default: 1234" style="width:100%;"></label></p>
+            <p><label>Create Password / PIN:<br><input type="password" name="password" placeholder="Create password / PIN" style="width:100%;"></label></p>
             <button type="submit" class="btn">Register &amp; Open Dashboard</button>
         </form>
     </div>

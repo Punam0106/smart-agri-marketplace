@@ -93,17 +93,10 @@
         <h3>Buyer Login</h3>
         <form method="post">
             {% csrf_token %}
-            <p><label>Phone Number:<br><input type="text" name="phone" required placeholder="e.g. 9822001103" style="width:100%;"></label></p>
-            <p><label>Password / PIN:<br><input type="password" name="password" required placeholder="e.g. 1234" style="width:100%;"></label></p>
+            <p><label>Phone Number:<br><input type="text" name="phone" required placeholder="Enter registered phone number" style="width:100%;"></label></p>
+            <p><label>Password / PIN:<br><input type="password" name="password" required placeholder="Enter your password / PIN" style="width:100%;"></label></p>
             <button type="submit" class="btn">Login as Buyer</button>
         </form>
-        <p class="meta" style="margin-top:12px;">
-            Demo PIN/Password: <code>1234</code><br>
-            Registered Buyers:
-            {% for b in buyers_list %}
-                {{ b.full_name }} (<code>{{ b.phone }}</code>){% if not forloop.last %}, {% endif %}
-            {% endfor %}
-        </p>
     </div>
 
     <div class="card">
@@ -114,7 +107,7 @@
             <p><label>Full Name / Trader Name:<br><input type="text" name="full_name" required placeholder="e.g. Priya Sharma" style="width:100%;"></label></p>
             <p><label>Phone Number:<br><input type="text" name="phone" required placeholder="e.g. 9822001188" style="width:100%;"></label></p>
             <p><label>City / Market Location:<br><input type="text" name="location" placeholder="e.g. Pune" style="width:100%;"></label></p>
-            <p><label>Create Password / PIN:<br><input type="password" name="password" placeholder="Default: 1234" style="width:100%;"></label></p>
+            <p><label>Create Password / PIN:<br><input type="password" name="password" placeholder="Create password / PIN" style="width:100%;"></label></p>
             <button type="submit" class="btn">Register &amp; Open Buyer Page</button>
         </form>
     </div>
