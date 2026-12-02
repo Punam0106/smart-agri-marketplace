@@ -325,10 +325,10 @@ def farmer_login(request):
             full_name = request.POST.get('full_name', '').strip()
             phone = request.POST.get('phone', '').strip()
             location = request.POST.get('location', '').strip()
-            password_input = request.POST.get('password', '').strip() or '1234'
+            password_input = request.POST.get('password', '').strip()
 
-            if not full_name or not phone:
-                error_message = 'Please enter Full Name and Phone Number to register.'
+            if not full_name or not phone or not password_input:
+                error_message = 'Please enter Full Name, Phone Number, and Password/PIN to register.'
             elif User.objects.filter(phone=phone).exists():
                 error_message = 'This phone number is already registered. Please log in.'
             else:
@@ -431,13 +431,12 @@ def farmer_login(request):
                 error_message = 'Farmer account not found for this phone number.'
             else:
                 stored_pwd = (farmer.password_hash or '').strip()
-                valid_demo_passwords = {stored_pwd, '1234', 'demo123'} - {''}
-                if password_input in valid_demo_passwords:
+                if stored_pwd and password_input == stored_pwd:
                     request.session.pop('buyer_id', None)
                     request.session['farmer_id'] = farmer.id
                     return redirect('farmer_login')
                 else:
-                    error_message = 'Invalid password/PIN. Try 1234 or your account password.'
+                    error_message = 'Invalid phone number or password/PIN.'
 
     farmer_listings = []
     incoming_orders = []
@@ -469,7 +468,6 @@ def farmer_login(request):
                 low_stock_count += 1
 
     advisories = CropAdvisory.objects.order_by('-id')
-    farmers_list = User.objects.filter(role='FARMER').order_by('full_name')
 
     context = {
         'active_page': 'farmer_login',
@@ -480,7 +478,6 @@ def farmer_login(request):
         'farming_choices': CropListing.FARMING_TYPE_CHOICES,
         'grade_choices': CropListing.QUALITY_GRADE_CHOICES,
         'advisories': advisories,
-        'farmers_list': farmers_list,
         'error_message': error_message,
         'saved_message': saved_message,
         'total_earnings': total_earnings,
@@ -506,10 +503,10 @@ def buyer_login(request):
             full_name = request.POST.get('full_name', '').strip()
             phone = request.POST.get('phone', '').strip()
             location = request.POST.get('location', '').strip()
-            password_input = request.POST.get('password', '').strip() or '1234'
+            password_input = request.POST.get('password', '').strip()
 
-            if not full_name or not phone:
-                error_message = 'Please enter Full Name and Phone Number to register.'
+            if not full_name or not phone or not password_input:
+                error_message = 'Please enter Full Name, Phone Number, and Password/PIN to register.'
             elif User.objects.filter(phone=phone).exists():
                 error_message = 'This phone number is already registered. Please log in.'
             else:
@@ -534,13 +531,12 @@ def buyer_login(request):
                 error_message = 'Buyer account not found for this phone number.'
             else:
                 stored_pwd = (buyer.password_hash or '').strip()
-                valid_demo_passwords = {stored_pwd, '1234', 'demo123'} - {''}
-                if password_input in valid_demo_passwords:
+                if stored_pwd and password_input == stored_pwd:
                     request.session.pop('farmer_id', None)
                     request.session['buyer_id'] = buyer.id
                     return redirect('buyer_login')
                 else:
-                    error_message = 'Invalid password/PIN. Try 1234 or your account password.'
+                    error_message = 'Invalid phone number or password/PIN.'
 
     buyer_orders = []
     if logged_in_buyer:
@@ -555,14 +551,12 @@ def buyer_login(request):
         .filter(status='AVAILABLE', quantity_available__gt=0)
         .order_by('-id')
     )
-    buyers_list = User.objects.filter(role='BUYER').order_by('full_name')
 
     context = {
         'active_page': 'buyer_login',
         'logged_in_buyer': logged_in_buyer,
         'buyer_orders': buyer_orders,
         'available_listings': available_listings,
-        'buyers_list': buyers_list,
         'error_message': error_message,
         'saved_message': saved_message,
     }
