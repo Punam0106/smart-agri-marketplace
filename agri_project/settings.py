@@ -9,7 +9,7 @@ SECRET_KEY = 'django-insecure-agri-marketplace-local-dev-key-2026'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'punamhavale.pythonanywhere.com']
 
 
 # Application definition
